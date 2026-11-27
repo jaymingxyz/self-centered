@@ -1,0 +1,20 @@
+services:
+  self-centered:
+    build: .
+    image: self-centered:latest
+    container_name: self-centered
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Your time zone, so checklist due dates roll over at your midnight.
+      TZ: UTC
+      # Optional: set the password here instead of choosing one in the app.
+      # SC_PASSWORD: change-me
+      # Set to "true" when running behind a reverse proxy (Caddy, Traefik, nginx).
+      # SC_TRUST_PROXY: "true"
+    volumes:
+      - self-centered-data:/data
+
+volumes:
+  self-centered-data:
